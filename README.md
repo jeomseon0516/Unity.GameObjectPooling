@@ -219,6 +219,7 @@ Mesh, Material, Texture 같은 프로젝트별 Variant 적용은 `ComponentPoolP
 `GameObjectPoolHandle`은 일반적인 명시적 풀 접근, `ComponentPoolProvider<T>`는 선택적인
 프로젝트·도메인 어댑터입니다. Play Mode의 Scope Inspector는 Catalog 여부와 관계없이
 Definition 및 런타임 Configuration으로 등록된 모든 Handle의 통계를 표시합니다.
+`Inactive`는 지금 풀에 재사용용으로 보관된 인스턴스 수입니다. 최대 보관 수와는 다르며, 0이어도 다음 대여 요청이 새 인스턴스를 만들 수 있습니다.
 
 완성된 프로젝트의 게임 로직에서는 도메인별 Provider 인터페이스와 구현을 두는 것을
 권장합니다. Provider는 Scope가 소유한 `GameObjectPoolHandle`만 전달받으며 Pool을 직접

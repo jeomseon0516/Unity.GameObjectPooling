@@ -282,6 +282,10 @@ The `Basic Usage` sample includes Definition-based access, runtime-configuration
 3. Get again to observe reuse, then compare the same calling flow with 02 Runtime Configuration.
 4. Compare active-instance Destroy/Preserve shutdown policies. Explicitly destroy instances detached by Preserve.
 
+### Inspector runtime statistics
+
+`Inactive` is the number of instances currently stored in the pool for reuse, not its maximum inactive capacity. A spawn can still create a new instance when the count is zero.
+
 ## Samples
 
 Import the desired entry from **Package Manager > Samples**. Use the included Scene/Editor tool and complete its Setup step first, if required.

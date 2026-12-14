@@ -77,6 +77,10 @@ namespace Jeomseon.Unity.GameObjectPooling.Editor.Editors
             }
         }
 
+        private const string InactiveStatisticsTooltip =
+            "Inactive: instances currently stored for reuse; not the maximum inactive capacity.\n" +
+            "Inactive: 재사용을 위해 현재 풀에 보관된 인스턴스 수로, 최대 보관 수와 다릅니다.";
+
         private void RefreshRuntimeStatistics(VisualElement statisticsRoot)
         {
             var scope = (GameObjectPoolScope)target;
@@ -108,7 +112,10 @@ namespace Jeomseon.Unity.GameObjectPooling.Editor.Editors
 
                 statisticsRoot.Add(new Label(
                     $"Active {statistics.CountActive} | Inactive {statistics.CountInactive} | " +
-                    $"Created {statistics.CreatedCount} | Destroyed {statistics.DestroyedCount}"));
+                    $"Created {statistics.CreatedCount} | Destroyed {statistics.DestroyedCount}")
+                {
+                    tooltip = InactiveStatisticsTooltip
+                });
                 statisticsRoot.Add(new Label(
                     $"Released {statistics.ReleasedCount} | Invalid {statistics.InvalidReleaseCount} | " +
                     $"Capacity Discarded {statistics.CapacityDiscardedCount}"));
@@ -174,9 +181,10 @@ namespace Jeomseon.Unity.GameObjectPooling.Editor.Editors
                         continue;
                     }
 
-                    EditorGUILayout.LabelField(
+                    EditorGUILayout.LabelField(new GUIContent(
                         $"Active {statistics.CountActive} | Inactive {statistics.CountInactive} | " +
-                        $"Created {statistics.CreatedCount} | Destroyed {statistics.DestroyedCount}");
+                        $"Created {statistics.CreatedCount} | Destroyed {statistics.DestroyedCount}",
+                        InactiveStatisticsTooltip));
                     EditorGUILayout.LabelField(
                         $"Released {statistics.ReleasedCount} | Invalid {statistics.InvalidReleaseCount} | " +
                         $"Capacity Discarded {statistics.CapacityDiscardedCount}");
